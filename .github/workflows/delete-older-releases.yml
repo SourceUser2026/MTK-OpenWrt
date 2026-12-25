@@ -39,7 +39,7 @@ jobs:
 
               # 遍历并判断是否超过 7 天
               echo "$OLD_RUNS" | while read -r RUN_ID RUN_DATE; do
-                if [ -n "$RUN_ID" ] && [ "$RUN_DATE" < "$THRESHOLD_DATE" ]; then
+                if [ -n "$RUN_ID" ] && [[ "$RUN_DATE" < "$THRESHOLD_DATE" ]]; then
                   echo "删除运行记录 ID: $RUN_ID (创建时间: $RUN_DATE)"
                   gh run delete $RUN_ID --yes || true
                 fi
@@ -56,7 +56,7 @@ jobs:
             echo "没有符合删除条件（排在7名之后）的 Release 或未找到 Release 资源。"
           else
             echo "$OLD_RELEASES" | while read -r TAG_NAME REL_DATE; do
-              if [ -n "$TAG_NAME" ] && [ "$REL_DATE" < "$THRESHOLD_DATE" ]; then
+              if [ -n "$TAG_NAME" ] && [[ "$REL_DATE" < "$THRESHOLD_DATE" ]]; then
                 echo "正在删除 Release 和标签: $TAG_NAME (创建时间: $REL_DATE)"
                 gh release delete "$TAG_NAME" --yes --cleanup-tag || true
               fi
