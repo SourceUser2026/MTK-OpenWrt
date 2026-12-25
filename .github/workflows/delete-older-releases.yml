@@ -50,7 +50,7 @@ jobs:
           echo "=== 开始清理 7 天前且排名在 7 之后的旧 Releases ==="
           
           # 获取所有 Release 的创建时间和 Tag 名字（防空处理）
-          OLD_RELEASES=$(gh release list --limit 200 --json tagName,createdAt -q '.[] | "\(.tagName) \(.createdAt)"' 2>/dev/null | tail -n +8 || echo "")
+          OLD_RELEASES=$(gh release list --limit 500 --json tagName,createdAt -q '.[] | "\(.tagName) \(.createdAt)"' 2>/dev/null | tail -n +8 || echo "")
           
           if [ -z "$OLD_RELEASES" ]; then
             echo "没有符合删除条件（排在7名之后）的 Release 或未找到 Release 资源。"
