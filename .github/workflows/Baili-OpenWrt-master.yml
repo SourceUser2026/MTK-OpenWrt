@@ -176,8 +176,6 @@ jobs:
           commit wireless
         EOT
     
-        # 重启 WiFi 服务以应用更改
-        /sbin/wifi
         exit 0
         EOF
     
