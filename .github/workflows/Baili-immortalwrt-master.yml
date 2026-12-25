@@ -185,7 +185,7 @@ jobs:
         # 下载预编译包，避免再次编译耗时
         #sed -i 's/download-ci-llvm=false/download-ci-llvm=true/g' "feeds/packages/lang/rust/Makefile"
         echo -e "$(nproc) thread compile"
-        if make -j$(nproc) || make -j1 || make -j1 V=s; then
+        if make -j$(nproc) || make -j1 V=s; then
           :
         else
           echo "::error::固件编译失败，跳过后续上传步骤"
